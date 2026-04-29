@@ -1,0 +1,362 @@
+[
+    {
+        "id": "6015841e5ef99c0a",
+        "type": "tab",
+        "label": "Flow 1",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "777a543a2a643d02",
+        "type": "mongodb4-client",
+        "name": "",
+        "protocol": "mongodb",
+        "hostname": "",
+        "port": "",
+        "dbName": "smart_campus",
+        "appName": "",
+        "authSource": "",
+        "authMechanism": "DEFAULT",
+        "tls": false,
+        "tlsCAFile": "",
+        "tlsCertificateKeyFile": "",
+        "tlsInsecure": false,
+        "connectTimeoutMS": "30000",
+        "socketTimeoutMS": "0",
+        "minPoolSize": "0",
+        "maxPoolSize": "100",
+        "maxIdleTimeMS": "0",
+        "uri": "mongodb://host.docker.internal:27017/smart_campus?directConnection=true",
+        "advanced": "{}",
+        "uriTabActive": "tab-uri-advanced"
+    },
+    {
+        "id": "7e4d60df3888a70a",
+        "type": "mongodb4",
+        "z": "6015841e5ef99c0a",
+        "clientNode": "777a543a2a643d02",
+        "mode": "collection",
+        "collection": "sensor_data",
+        "operation": "insertOne",
+        "output": "toArray",
+        "maxTimeMS": "0",
+        "handleDocId": false,
+        "name": "",
+        "x": 340,
+        "y": 80,
+        "wires": [
+            [
+                "5f1e958ae99d9527"
+            ]
+        ]
+    },
+    {
+        "id": "b096cd203444430c",
+        "type": "http in",
+        "z": "6015841e5ef99c0a",
+        "name": "Telemetry",
+        "url": "/api/sensor",
+        "method": "post",
+        "upload": false,
+        "skipBodyParsing": false,
+        "swaggerDoc": "",
+        "x": 140,
+        "y": 80,
+        "wires": [
+            [
+                "7e4d60df3888a70a",
+                "49594a96e8b8e218"
+            ]
+        ]
+    },
+    {
+        "id": "5f1e958ae99d9527",
+        "type": "http response",
+        "z": "6015841e5ef99c0a",
+        "name": "Response",
+        "statusCode": "200",
+        "headers": {},
+        "x": 540,
+        "y": 80,
+        "wires": []
+    },
+    {
+        "id": "49594a96e8b8e218",
+        "type": "debug",
+        "z": "6015841e5ef99c0a",
+        "name": "debug 1",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "true",
+        "targetType": "full",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 340,
+        "y": 160,
+        "wires": []
+    },
+    {
+        "id": "63c64588967d94db",
+        "type": "http in",
+        "z": "6015841e5ef99c0a",
+        "name": "Telemetry",
+        "url": "/api/telemetry",
+        "method": "get",
+        "upload": false,
+        "skipBodyParsing": false,
+        "swaggerDoc": "",
+        "x": 140,
+        "y": 240,
+        "wires": [
+            [
+                "8acb45fa01a2e0dd",
+                "97928d1bca0a532b"
+            ]
+        ]
+    },
+    {
+        "id": "f40b4e14054a48a4",
+        "type": "http response",
+        "z": "6015841e5ef99c0a",
+        "name": "Response",
+        "statusCode": "200",
+        "headers": {},
+        "x": 720,
+        "y": 240,
+        "wires": []
+    },
+    {
+        "id": "97928d1bca0a532b",
+        "type": "debug",
+        "z": "6015841e5ef99c0a",
+        "name": "debug 2",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "true",
+        "targetType": "full",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 340,
+        "y": 320,
+        "wires": []
+    },
+    {
+        "id": "8acb45fa01a2e0dd",
+        "type": "function",
+        "z": "6015841e5ef99c0a",
+        "name": "function 1",
+        "func": "msg.payload = [{}];\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 340,
+        "y": 240,
+        "wires": [
+            [
+                "d67c6d0e616c741b"
+            ]
+        ]
+    },
+    {
+        "id": "d67c6d0e616c741b",
+        "type": "mongodb4",
+        "z": "6015841e5ef99c0a",
+        "clientNode": "777a543a2a643d02",
+        "mode": "collection",
+        "collection": "sensor_data",
+        "operation": "find",
+        "output": "toArray",
+        "maxTimeMS": "0",
+        "handleDocId": false,
+        "name": "",
+        "x": 530,
+        "y": 240,
+        "wires": [
+            [
+                "f40b4e14054a48a4"
+            ]
+        ]
+    },
+    {
+        "id": "0dd774b9fc4b3f18",
+        "type": "function",
+        "z": "6015841e5ef99c0a",
+        "name": "function 2",
+        "func": "msg.payload = [\n    { \"sensor_id\": \"ESP32_01\" },\n    { \"$set\": { \"humidity\": 30 } }\n];\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 340,
+        "y": 420,
+        "wires": [
+            [
+                "2154125224dd8d45"
+            ]
+        ]
+    },
+    {
+        "id": "7615e665dcdb25dd",
+        "type": "http in",
+        "z": "6015841e5ef99c0a",
+        "name": "Telemetry",
+        "url": "/api/sensor",
+        "method": "put",
+        "upload": false,
+        "skipBodyParsing": false,
+        "swaggerDoc": "",
+        "x": 140,
+        "y": 420,
+        "wires": [
+            [
+                "0dd774b9fc4b3f18",
+                "92d15018f24441e2"
+            ]
+        ]
+    },
+    {
+        "id": "2154125224dd8d45",
+        "type": "mongodb4",
+        "z": "6015841e5ef99c0a",
+        "clientNode": "777a543a2a643d02",
+        "mode": "collection",
+        "collection": "sensor_data",
+        "operation": "updateMany",
+        "output": "toArray",
+        "maxTimeMS": "0",
+        "handleDocId": false,
+        "name": "",
+        "x": 550,
+        "y": 420,
+        "wires": [
+            [
+                "4f59373c5ee35f72"
+            ]
+        ]
+    },
+    {
+        "id": "92d15018f24441e2",
+        "type": "debug",
+        "z": "6015841e5ef99c0a",
+        "name": "debug 3",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "true",
+        "targetType": "full",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 340,
+        "y": 500,
+        "wires": []
+    },
+    {
+        "id": "4f59373c5ee35f72",
+        "type": "http response",
+        "z": "6015841e5ef99c0a",
+        "name": "Response",
+        "statusCode": "200",
+        "headers": {},
+        "x": 760,
+        "y": 420,
+        "wires": []
+    },
+    {
+        "id": "48b03d0b6cf6f81f",
+        "type": "debug",
+        "z": "6015841e5ef99c0a",
+        "name": "debug 4",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "true",
+        "targetType": "full",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 340,
+        "y": 680,
+        "wires": []
+    },
+    {
+        "id": "5da95b169f11c646",
+        "type": "http in",
+        "z": "6015841e5ef99c0a",
+        "name": "Telemetry",
+        "url": "/api/sensor",
+        "method": "delete",
+        "upload": false,
+        "skipBodyParsing": false,
+        "swaggerDoc": "",
+        "x": 140,
+        "y": 600,
+        "wires": [
+            [
+                "8001d4bc6d0ebd52",
+                "48b03d0b6cf6f81f"
+            ]
+        ]
+    },
+    {
+        "id": "8001d4bc6d0ebd52",
+        "type": "function",
+        "z": "6015841e5ef99c0a",
+        "name": "function 3",
+        "func": "msg.payload = { \"sensor_id\":\"ESP32_01\", \"humidity\":30 };\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 340,
+        "y": 600,
+        "wires": [
+            [
+                "705377db4c4e8a65"
+            ]
+        ]
+    },
+    {
+        "id": "705377db4c4e8a65",
+        "type": "mongodb4",
+        "z": "6015841e5ef99c0a",
+        "clientNode": "777a543a2a643d02",
+        "mode": "collection",
+        "collection": "sensor_data",
+        "operation": "deleteMany",
+        "output": "toArray",
+        "maxTimeMS": "0",
+        "handleDocId": false,
+        "name": "",
+        "x": 550,
+        "y": 600,
+        "wires": [
+            [
+                "3e7233d234951123"
+            ]
+        ]
+    },
+    {
+        "id": "3e7233d234951123",
+        "type": "http response",
+        "z": "6015841e5ef99c0a",
+        "name": "Response",
+        "statusCode": "200",
+        "headers": {},
+        "x": 760,
+        "y": 600,
+        "wires": []
+    }
+]
